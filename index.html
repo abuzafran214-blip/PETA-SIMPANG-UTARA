@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Interaktif WebGIS — Nagari Simpang Utara (Simpang Alahan Mati), Kab. Pasaman</title>
+  <meta name="description" content="Peta daerah berbasis web interaktif (WebGIS) untuk wilayah Nagari Simpang Utara (Simpang Alahan Mati Utara) dan Kecamatan Simpang Alahan Mati, Kabupaten Pasaman, Sumatera Barat. Dilengkapi batas nagari BIG, peta tematik, pencarian fasilitas, ukur jarak, dan unduh/impor GeoJSON." />
+  <meta name="theme-color" content="#1F6F52" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6F52'/%3E%3Cpath d='M32 12c-8.8 0-16 7.2-16 16 0 11.4 16 24 16 24s16-12.6 16-24c0-8.8-7.2-16-16-16z' fill='%23FDFCF9'/%3E%3Ccircle cx='32' cy='28' r='6' fill='%23D18F1A'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (non-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Leaflet 1.9.4 (Self-Hosted Lokal) -->
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="atlas.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Drawer Toggle -->
+    <button
+      id="mobile-sidebar-toggle"
+      class="mobile-drawer-btn"
+      type="button"
+      aria-expanded="true"
+      aria-controls="sidebar-panel"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+      <span id="mobile-toggle-label">Tutup Panel</span>
+    </button>
+
+    <!-- Left Cartographic Sidebar Panel -->
+    <aside id="sidebar-panel" class="sidebar-panel" aria-label="Panel Kontrol dan Informasi Peta Wilayah">
+      <!-- Mobile Bottom Sheet Grabber Handle -->
+      <button id="drawer-sheet-handle" class="drawer-sheet-handle" type="button" aria-label="Sembunyikan panel bawah agar peta penuh">
+        <span class="drawer-handle-pill"></span>
+        <span class="drawer-handle-text">Ketuk untuk lihat peta penuh</span>
+      </button>
+
+      <header class="region-header atlas-banner">
+        <div class="atlas-brand">
+          <span class="atlas-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><path d="M21 11l-3 7-7 3 3-7zM16 4v3m0 18v3M4 16h3m18 0h3"/></svg></span>
+          <div><span class="atlas-eyebrow">ATLAS PASAMAN</span><h1 class="region-title">Nagari Simpang Utara</h1></div>
+        </div>
+        <p class="atlas-caption">Simpang Alahan Mati <span>·</span> Sumatera Barat</p>
+      </header>
+
+      <!-- 3 Navigation Tabs -->
+      <nav class="sidebar-tabs" role="tablist" aria-label="Menu Navigasi Peta">
+        <button
+          id="tab-btn-lokasi"
+          class="tab-btn is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-lokasi"
+          data-tab="tab-lokasi"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Lokasi &amp; Filter</span>
+        </button>
+        <button
+          id="tab-btn-tematik"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-tematik"
+          data-tab="tab-tematik"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          <span>Peta Tematik</span>
+        </button>
+        <button
+          id="tab-btn-data"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-data"
+          data-tab="tab-data"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Profil &amp; Data</span>
+        </button>
+      </nav>
+
+      <!-- Tab Panels Body -->
+      <div class="sidebar-body">
+        <!-- TAB 1: Lokasi & Filter -->
+        <section id="tab-lokasi" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-lokasi">
+          <!-- Search Bar -->
+          <div class="search-box-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              class="search-input"
+              placeholder="Cari kantor, sekolah, masjid, jorong..."
+              autocomplete="off"
+              aria-label="Cari lokasi atau fasilitas di peta"
+            />
+            <button id="search-clear-btn" class="search-clear-btn" type="button" title="Hapus pencarian" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Scope Toggle -->
+          <div id="scope-toggle" class="segmented-control" role="group" aria-label="Cakupan Tampilan Lokasi">
+            <button id="scope-utara" class="seg-btn is-active" type="button" data-scope="utara">
+              Fokus Simpang Utara
+            </button>
+            <button id="scope-kecamatan" class="seg-btn" type="button" data-scope="kecamatan">
+              Se-Kecamatan Simpati
+            </button>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div id="category-chips" class="category-chips" role="group" aria-label="Filter Kategori Lokasi">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Selected Region / Jorong Inspector Card (updated on polygon click) -->
+          <div id="region-inspector" class="inspector-card" hidden>
+            <!-- Populated dynamically when a polygon is selected -->
+          </div>
+
+          <div class="quality-strip">
+            <p id="poi-quality" aria-live="polite"></p>
+            <label class="quality-option"><input id="show-unlocated" type="checkbox" /> Tampilkan entri tanpa titik</label>
+          </div>
+          <!-- Results Count + Reset Region Filter -->
+          <div class="list-header-bar">
+            <span id="poi-count-label" class="list-count-label" aria-live="polite"></span>
+            <button id="reset-filters-btn" class="text-action-btn" type="button" hidden>Reset Filter</button>
+          </div>
+
+          <!-- Interactive POI List -->
+          <ul id="poi-list" class="poi-list" aria-label="Daftar Lokasi Terpetakan">
+            <!-- Populated dynamically by app.js -->
+          </ul>
+        </section>
+
+        <!-- TAB 2: Peta Tematik -->
+        <section id="tab-tematik" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tematik" hidden>
+          <div class="control-block">
+            <label for="thematic-metric-select" class="control-label">Mode Peta Tematik (Choropleth)</label>
+            <select id="thematic-metric-select" class="select-input">
+              <option value="administrasi">Pembagian Wilayah Administratif</option>
+              <option value="penduduk">Penduduk · Semester I 2026</option>
+              <option value="penduduk_2025">Penduduk · 2025</option>
+            </select>
+            <p id="thematic-mode-desc" class="helper-text">
+              Batas empat nagari menurut BIG. Garis putus-putus menandai batas indikatif.
+            </p>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <label for="polygon-opacity" class="control-label">Transparansi Poligon</label>
+              <span id="opacity-readout" class="mono-badge">43%</span>
+            </div>
+            <input
+              id="polygon-opacity"
+              class="range-slider"
+              type="range"
+              min="0"
+              max="90"
+              step="1"
+              value="43"
+            />
+          </div>
+
+          <!-- Interactive Horizontal Bar Chart -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h2 id="chart-title" class="section-heading">Perbandingan Wilayah</h2>
+              <span id="chart-unit-badge" class="mono-badge">BIG</span>
+            </div>
+            <p class="helper-text">Pilih nagari untuk membuka detail dan sumber. Data KK, kepadatan, serta lahan produktif belum tampil karena belum terverifikasi.</p>
+            <div id="thematic-chart" class="thematic-chart">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Selected Polygon Summary -->
+          <div id="tematik-inspector" class="inspector-card" hidden>
+            <!-- Synced with active polygon selection -->
+          </div>
+        </section>
+
+        <!-- TAB 3: Profil & Data -->
+        <section id="tab-data" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-data" hidden>
+          <!-- Government & Profile Card -->
+          <article class="profile-card">
+            <div class="profile-card-head">
+              <h2>Profil Pemerintahan Nagari</h2>
+              <span class="mono-badge">Profil Nagari</span>
+            </div>
+            <blockquote class="vision-quote">
+              “Terwujudnya Masyarakat Nagari Simpang Utara yang Beriman dan Beradat dengan Kehidupan yang Lebih Baik”
+            </blockquote>
+            <dl class="profile-meta-list">
+              <div>
+                <dt>Wali Nagari</dt>
+                <dd>Martias</dd>
+              </div>
+              <div>
+                <dt>Sekretaris Nagari</dt>
+                <dd>Eka Sasmurita, S.H.</dd>
+              </div>
+              <div>
+                <dt>Kantor Wali Nagari</dt>
+                <dd>Jl. Simpang–Koto Tangah</dd>
+              </div>
+              <div>
+                <dt>Kontak Resmi</dt>
+                <dd>082372567541 · simpangutara2022@gmail.com</dd>
+              </div>
+              <div>
+                <dt>Jarak ke Lubuk Sikaping</dt>
+                <dd>23 km (BPS, data 2025)</dd>
+              </div>
+              <div>
+                <dt>Sumber profil</dt>
+                <dd><a href="https://simpangutara.net/profil.php" target="_blank" rel="noopener noreferrer">Portal Nagari Simpang Utara</a></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 4 Jorong & Leadership Table -->
+          <article class="profile-card">
+            <div class="profile-card-head">
+              <h2>Daftar 4 Jorong</h2>
+              <span class="mono-badge" id="utara-population"></span>
+            </div>
+            <p class="helper-text">Daftar nama menurut BPS. Batas dan statistik tiap jorong belum terverifikasi.</p>
+            <ul id="jorong-directory" class="jorong-directory">
+              <!-- Populated dynamically from batas-jorong geojson -->
+            </ul>
+          </article>
+
+          <!-- Kecamatan Context & Borders -->
+          <article class="profile-card">
+            <div class="profile-card-head">
+              <h2>Batas Wilayah Kecamatan</h2>
+              <span class="mono-badge">69,56 km²</span>
+            </div>
+            <div class="borders-grid">
+              <div><span>Utara</span><strong>Kec. Tigo Nagari</strong></div>
+              <div><span>Timur</span><strong>Kec. Bonjol</strong></div>
+              <div><span>Selatan</span><strong>Kec. Bonjol</strong></div>
+              <div><span>Barat</span><strong>Kec. Tigo Nagari</strong></div>
+            </div>
+            <p class="helper-text margin-top-sm">
+              Arah batas dan luas kecamatan: BPS, Tabel 1.2. Pada poligon BIG, <strong>garis khatulistiwa (0°)</strong> memotong Nagari Simpang dan Simpang Utara.
+            </p>
+          </article>
+
+          <!-- Export & Import GIS Tools -->
+          <article class="profile-card">
+            <div class="profile-card-head">
+              <h2>Unduh &amp; Impor Data GIS</h2>
+              <span class="mono-badge">GeoJSON / CSV</span>
+            </div>
+            <p class="helper-text">
+              Gunakan file dataset di bawah untuk diolah di QGIS/ArcGIS, atau unggah file <code>.geojson</code> resmi milik instansi Anda untuk ditampilkan di peta ini.
+            </p>
+            <div class="data-actions-grid">
+              <button id="btn-export-jorong" class="action-btn" type="button">
+                Unduh Daftar Jorong (tanpa geometri)
+              </button>
+              <button id="btn-export-nagari" class="action-btn" type="button">
+                Unduh Batas BIG (.geojson)
+              </button>
+              <button id="btn-export-poi-geojson" class="action-btn" type="button">
+                Unduh Titik Lokasi (.geojson)
+              </button>
+              <button id="btn-export-poi-csv" class="action-btn" type="button">
+                Unduh Tabel Lokasi (.csv)
+              </button>
+            </div>
+
+            <div class="upload-box">
+              <label for="geojson-upload" class="upload-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Impor GeoJSON Sendiri (.geojson / .json)</span>
+              </label>
+              <input id="geojson-upload" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden />
+              <div id="custom-layer-status" class="custom-layer-status" hidden>
+                <span id="custom-layer-name"></span>
+                <button id="clear-custom-layer" type="button" class="text-action-btn">Hapus</button>
+              </div>
+            </div>
+          </article>
+
+          <footer class="data-sources-note">
+            <strong>Status data:</strong> Batas nagari dari BIG, penduduk dari BPS, koordinat dari registri atau peta publik. Entri tanpa pin tetap ada di daftar. <a href="KOREKSI-DATA.html" target="_blank" rel="noopener">Catatan koreksi dan sumber</a>.
+          </footer>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main Interactive Map Stage -->
+    <main class="map-stage" aria-label="Kanvas Peta Interaktif">
+      <div id="map" class="map-canvas"></div>
+      <div class="atlas-map-label" aria-hidden="true"><span>ATLAS WILAYAH</span><strong>Simpang Alahan Mati</strong><small>Pasaman · Sumatera Barat</small></div>
+      <div class="map-data-note">BIG · definitif/indikatif · bukan peta legal</div>
+
+      <!-- Top-Right Floating Map Controls -->
+      <div class="map-floating-top-right">
+        <!-- Basemap Switcher -->
+        <div class="floating-toolbar" role="group" aria-label="Pilih Peta Dasar">
+          <button id="bm-jalan" class="tool-pill is-active" type="button" data-basemap="jalan" title="Peta Jalan Standar">
+            Jalan
+          </button>
+          <button id="bm-satelit" class="tool-pill" type="button" data-basemap="satelit" title="Citra Satelit Resolusi Tinggi">
+            Satelit
+          </button>
+          <button id="bm-topo" class="tool-pill" type="button" data-basemap="topo" title="Peta Kontur & Topografi">
+            Topografi
+          </button>
+          <button id="bm-terang" class="tool-pill" type="button" data-basemap="terang" title="Peta Minimalis untuk Choropleth">
+            Minimalis
+          </button>
+          <button id="bm-lokal" class="tool-pill" type="button" data-basemap="lokal" title="Kanvas Kartografi Lokal (Tanpa Koneksi Tile Luar)">
+            Lokal
+          </button>
+        </div>
+
+        <!-- Action Utility Buttons -->
+        <div class="floating-actions">
+          <button id="btn-layer-popover" class="icon-fab" type="button" aria-expanded="false" aria-controls="layer-popover" title="Kelola Layer Peta">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span class="fab-label">Layer</span>
+          </button>
+
+          <button id="btn-measure-distance" class="icon-fab" type="button" aria-pressed="false" title="Ukur Jarak di Peta">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z" />
+              <path d="m7.5 10.5 2 2" />
+              <path d="m10.5 7.5 2 2" />
+              <path d="m13.5 4.5 2 2" />
+              <path d="m4.5 13.5 2 2" />
+            </svg>
+            <span class="fab-label">Ukur Jarak</span>
+          </button>
+
+          <button id="btn-focus-utara" class="icon-fab" type="button" title="Fokus ke Nagari Simpang Utara">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+            </svg>
+            <span class="fab-label">Simpang Utara</span>
+          </button>
+
+          <button id="btn-focus-kecamatan" class="icon-fab" type="button" title="Lihat Seluruh Kec. Simpang Alahan Mati">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+            <span class="fab-label">Se-Kecamatan</span>
+          </button>
+
+          <button id="btn-fullscreen" class="icon-fab" type="button" title="Layar Penuh">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+
+          <button id="btn-print" class="icon-fab" type="button" title="Cetak Peta">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Layer Toggle Popover -->
+        <div id="layer-popover" class="layer-popover" hidden>
+          <div class="popover-head">
+            <span>Lapisan Peta (Layers)</span>
+            <button id="close-layer-popover" type="button" class="text-action-btn">Tutup</button>
+          </div>
+          <label class="layer-check-row">
+            <input id="chk-layer-nagari" type="checkbox" checked />
+            <span>Batas 4 Nagari (BIG)</span>
+          </label>
+          <label class="layer-check-row">
+            <input id="chk-layer-poi" type="checkbox" checked />
+            <span>Titik Lokasi &amp; Fasilitas (POI)</span>
+          </label>
+          <label class="layer-check-row">
+            <input id="chk-layer-labels" type="checkbox" checked />
+            <span>Label Nama Wilayah</span>
+          </label>
+          <label class="layer-check-row">
+            <input id="chk-layer-network" type="checkbox" checked />
+            <span>Garis Khatulistiwa 0°</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Active Distance Measurement Banner -->
+      <div id="measure-banner" class="measure-banner" hidden>
+        <div class="measure-info">
+          <span class="measure-badge">Ukur Jarak Antartitik</span>
+          <div class="measure-readout">
+            <strong id="measure-total-text">0,00 km (0 m)</strong>
+            <span id="measure-eta-text">Klik titik-titik di peta untuk menghitung jarak</span>
+          </div>
+        </div>
+        <div class="measure-actions">
+          <button id="measure-undo-btn" class="measure-btn" type="button">Urungkan</button>
+          <button id="measure-reset-btn" class="measure-btn" type="button">Reset</button>
+          <button id="measure-done-btn" class="measure-btn is-primary" type="button">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Map Legend (Bottom Right) -->
+      <div id="map-legend" class="map-legend" aria-label="Legenda Peta">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <!-- Live Coordinates & Equator Status Bar (Bottom Left of Map Canvas) -->
+      <div id="coords-statusbar" class="coords-statusbar" aria-label="Koordinat kursor">
+        <span id="cursor-coords">Arahkan kursor ke peta</span>
+        <span class="statusbar-sep">·</span>
+        <span id="cursor-equator-dist"></span>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast-notification" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS (Self-Hosted Lokal) -->
+  <script src="vendor/leaflet.js"></script>
+  <!-- Pre-bundled GeoJSON fallback so file:// works without CORS -->
+  <script src="data/spatial-data.js"></script>
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
