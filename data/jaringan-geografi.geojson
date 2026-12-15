@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "garis-khatulistiwa",
+        "nama": "Garis Khatulistiwa",
+        "tipe": "khatulistiwa",
+        "keterangan": "Garis lintang 0°. Panjang segmen hanya untuk tampilan. Pada poligon BIG, garis ini memotong Simpang dan Simpang Utara."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.095,
+            0
+          ],
+          [
+            100.225,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

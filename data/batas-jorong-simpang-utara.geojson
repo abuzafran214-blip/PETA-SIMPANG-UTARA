@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "jorong-mudiak-simpang",
+        "nama": "Jorong Mudiak Simpang",
+        "nagari": "Nagari Simpang Utara",
+        "level": "jorong",
+        "status_batas": "Geometri belum tersedia",
+        "sumber_nama": "https://pasamankab.bps.go.id/id/publication/2026/09/28/828d7978733616b60fdb31a6/simpang-alahan-mati-district-in-figures-2026.html"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "jorong-bancah-laweh",
+        "nama": "Jorong Bancah Laweh",
+        "nagari": "Nagari Simpang Utara",
+        "level": "jorong",
+        "status_batas": "Geometri belum tersedia",
+        "sumber_nama": "https://pasamankab.bps.go.id/id/publication/2026/09/28/828d7978733616b60fdb31a6/simpang-alahan-mati-district-in-figures-2026.html"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "jorong-simpang-tigo-utara",
+        "nama": "Jorong Simpang Tigo Utara",
+        "nagari": "Nagari Simpang Utara",
+        "level": "jorong",
+        "status_batas": "Geometri belum tersedia",
+        "sumber_nama": "https://pasamankab.bps.go.id/id/publication/2026/09/28/828d7978733616b60fdb31a6/simpang-alahan-mati-district-in-figures-2026.html"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "jorong-simpang-tigo",
+        "nama": "Jorong Simpang Tigo",
+        "nagari": "Nagari Simpang Utara",
+        "level": "jorong",
+        "status_batas": "Geometri belum tersedia",
+        "sumber_nama": "https://pasamankab.bps.go.id/id/publication/2026/09/28/828d7978733616b60fdb31a6/simpang-alahan-mati-district-in-figures-2026.html"
+      },
+      "geometry": null
+    }
+  ]
+}

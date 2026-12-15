@@ -1,0 +1,716 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-01",
+        "nama": "Kantor Wali Nagari Simpang Utara",
+        "kategori": "pemerintahan",
+        "subkategori": "Kantor Pemerintahan Nagari",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": null,
+        "alamat": "Jl. Simpang–Koto Tangah, Nagari Simpang Utara",
+        "kode_resmi": "13.08.16.2004",
+        "jam_layanan": null,
+        "kontak": "082372567541 · simpangutara2022@gmail.com",
+        "deskripsi": "Kantor pemerintahan nagari. Alamat dan kontak mengikuti portal nagari. Jam layanan belum terverifikasi.",
+        "sumber_atribut": "https://simpangutara.net/profil.php",
+        "lat": 0.0208698,
+        "lon": 100.1499015,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Kantor%20Wali%20Nagari%20Simpang%20Utara%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · pin tempat",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Nama tempat dicocokkan dengan alamat kecamatan/kabupaten; belum disurvei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.1499015,
+          0.0208698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-02",
+        "nama": "Balai Adat & KAN Nagari Simpang Utara",
+        "kategori": "pemerintahan",
+        "subkategori": "Entri usulan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Entri usulan. Keberadaan gedung dan hubungan antara Balai Adat, KAN, serta BAMUS perlu konfirmasi nagari.",
+        "sumber_atribut": null,
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Entri usulan. Keberadaan gedung dan hubungan antara Balai Adat, KAN, serta BAMUS perlu konfirmasi nagari."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-03",
+        "nama": "Masjid Syech M. Ali Parik Baru",
+        "kategori": "ibadah",
+        "subkategori": "Masjid Publik",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": "Jorong Simpang Tigo Utara",
+        "alamat": "Kampung Parik Baru, Jorong Simpang Tigo Utara",
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Masjid di Parik Baru. Nama dan jorong didukung portal nagari.",
+        "sumber_atribut": "https://simpangutara.net/artikel.php?id=52",
+        "lat": 0.0149427,
+        "lon": 100.1478351,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Mesjid%20Syekh%20M%20Ali%20Simpang%20Alahan%20Mati%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · pin tempat",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Nama tempat dicocokkan dengan alamat kecamatan/kabupaten; belum disurvei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.1478351,
+          0.0149427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-04",
+        "nama": "BUMNag & Koperasi Tani Simpang Utara",
+        "kategori": "ekonomi",
+        "subkategori": "Entri usulan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Entri usulan. Identitas BUMNag dan koperasi serta apakah keduanya satu lokasi belum terverifikasi.",
+        "sumber_atribut": null,
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Entri usulan. Identitas BUMNag dan koperasi serta apakah keduanya satu lokasi belum terverifikasi."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-05",
+        "nama": "SD Negeri 03 Simpang Utara",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Dasar Negeri",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": "Kampung Pinang No. 152, Kecamatan Simpang Alahan Mati",
+        "kode_resmi": "NPSN 10301050",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "NPSN 10301050; alamat registri Kp. Pinang No. 152. Titik kementerian dan peta publik berbeda sekitar 18 km; konfirmasi gerbang.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/10301050",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "konflik",
+        "catatan_koordinat": "NPSN 10301050; alamat registri Kp. Pinang No. 152. Titik kementerian dan peta publik berbeda sekitar 18 km; konfirmasi gerbang."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-06",
+        "nama": "Pos Pelayanan Jorong Mudiak Simpang",
+        "kategori": "pemerintahan",
+        "subkategori": "Entri usulan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": "Jorong Mudiak Simpang",
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Keberadaan bangunan pos pelayanan belum dikonfirmasi; nama jorong terdaftar di BPS.",
+        "sumber_atribut": "https://pasamankab.bps.go.id/id/publication/2026/09/28/828d7978733616b60fdb31a6/simpang-alahan-mati-district-in-figures-2026.html",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Keberadaan bangunan pos pelayanan belum dikonfirmasi; nama jorong terdaftar di BPS."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-07",
+        "nama": "Masjid Raya Syech M. Daud",
+        "kategori": "ibadah",
+        "subkategori": "Masjid Jami",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": "Jorong Mudiak Simpang",
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Masjid di Mudiak Simpang. Nama dan jorong didukung portal nagari.",
+        "sumber_atribut": "https://simpangutara.net/artikel.php?id=52",
+        "lat": 0.0239125,
+        "lon": 100.15282812,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Mesjid%20Syekh%20Muhammad%20Daud%20Simpang%20Alahan%20Mati%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · Plus Code 25F3+H48",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Pusat sel Plus Code 25F3+H48, bukan koordinat survei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.15282812,
+          0.0239125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-08",
+        "nama": "Poskesri & Posyandu Mudiak Simpang",
+        "kategori": "kesehatan",
+        "subkategori": "Entri usulan layanan kesehatan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Entri usulan. Poskesri dan Posyandu perlu dicocokkan dengan daftar jejaring Dinkes; belum pasti satu lokasi.",
+        "sumber_atribut": "https://dinkes.pasamankab.go.id/halaman/puskesmas-simpati",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Entri usulan. Poskesri dan Posyandu perlu dicocokkan dengan daftar jejaring Dinkes; belum pasti satu lokasi."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-09",
+        "nama": "Sentra Agroforestri Kakao & Karet Mudiak",
+        "kategori": "ekonomi",
+        "subkategori": "Entri usulan kawasan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Entri usulan kawasan. Nama sentra, luasan, dan batas belum terbukti; bukan titik tunggal.",
+        "sumber_atribut": null,
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Entri usulan kawasan. Nama sentra, luasan, dan batas belum terbukti; bukan titik tunggal."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-10",
+        "nama": "SDN 11 Simpang Utara",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Dasar Negeri",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": "Jorong Bancah Laweh",
+        "alamat": "Kampung Bancah Laweh, Jorong Bancah Laweh",
+        "kode_resmi": "NPSN 69947086",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Alamat registri Bancah Laweh mencantumkan Nagari Simpang. Titik registri masuk poligon indikatif Simpang Utara. Gerbang belum disurvei.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/69947086",
+        "lat": 0.0010802,
+        "lon": 100.1297984,
+        "sumber_koordinat": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/69947086",
+        "nama_sumber_koordinat": "Referensi Data Kemendikdasmen",
+        "status_koordinat": "sumber_registri",
+        "catatan_koordinat": "Alamat registri Bancah Laweh mencantumkan Nagari Simpang. Titik registri masuk poligon indikatif Simpang Utara. Gerbang belum disurvei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.1297984,
+          0.0010802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-11",
+        "nama": "Masjid Al-Yatim Bancah Laweh",
+        "kategori": "ibadah",
+        "subkategori": "Masjid Publik",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": "Jorong Bancah Laweh",
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Nama masjid dan Bancah Laweh didukung portal nagari. Lokasi bangunan belum terverifikasi.",
+        "sumber_atribut": "https://simpangutara.net/artikel.php?id=52",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Nama masjid dan Bancah Laweh didukung portal nagari. Lokasi bangunan belum terverifikasi."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-12",
+        "nama": "Sentra Lumbung Padi & Irigasi Bancah Laweh",
+        "kategori": "ekonomi",
+        "subkategori": "Entri usulan kawasan",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Entri usulan kawasan. Luasan, jaringan irigasi, dan status LP2B belum terbukti.",
+        "sumber_atribut": null,
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Entri usulan kawasan. Luasan, jaringan irigasi, dan status LP2B belum terbukti."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-13",
+        "nama": "SD Negeri 09 Simpang Utara",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Dasar Negeri",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": null,
+        "alamat": "Kampung Padang, Kecamatan Simpang Alahan Mati",
+        "kode_resmi": "NPSN 10300742",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Alamat registri Kampung Padang mencantumkan Nagari Simpang. Titik registri masuk poligon indikatif Simpang Utara, sekitar 2 m dari pin publik lama.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/10300742",
+        "lat": 0.012727,
+        "lon": 100.14822,
+        "sumber_koordinat": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/10300742",
+        "nama_sumber_koordinat": "Referensi Data Kemendikdasmen",
+        "status_koordinat": "sumber_registri",
+        "catatan_koordinat": "Alamat registri Kampung Padang mencantumkan Nagari Simpang. Titik registri masuk poligon indikatif Simpang Utara, sekitar 2 m dari pin publik lama."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.14822,
+          0.012727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-14",
+        "nama": "Pustu & Poskesri Simpang Utara",
+        "kategori": "kesehatan",
+        "subkategori": "Identitas unit belum pasti",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Belum terbukti sama dengan Puskesmas Pembantu Simpang. Konfirmasi identitas unit sebelum memasang pin.",
+        "sumber_atribut": "https://dinkes.pasamankab.go.id/halaman/puskesmas-simpati",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "konflik",
+        "catatan_koordinat": "Belum terbukti sama dengan Puskesmas Pembantu Simpang. Konfirmasi identitas unit sebelum memasang pin."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-15",
+        "nama": "Masjid Istiqomah Sianok",
+        "kategori": "ibadah",
+        "subkategori": "Masjid Publik",
+        "fokus_utama": true,
+        "wilayah_nagari": "Nagari Simpang Utara",
+        "jorong": "Jorong Simpang Tigo",
+        "alamat": "Kampung Sianok, Jorong Simpang Tigo",
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Portal nagari menyebut Kampung Sianok, Jorong Simpang Tigo. Titik bangunan belum terverifikasi.",
+        "sumber_atribut": "https://simpangutara.net/artikel.php?id=52",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Portal nagari menyebut Kampung Sianok, Jorong Simpang Tigo. Titik bangunan belum terverifikasi."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-16",
+        "nama": "Tepian Alam & Jembatan Batang Marambuang",
+        "kategori": "wisata",
+        "subkategori": "Entri usulan wisata",
+        "fokus_utama": true,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Nama Batang Marambuang didukung sumber. Titik jembatan, tepian wisata dan akses publik belum terbukti.",
+        "sumber_atribut": "https://sumbarprov.go.id/home/news/4918-sambutan-gubernur-sumatera-barat-di-kabupaten-pasaman",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Nama Batang Marambuang didukung sumber. Titik jembatan, tepian wisata dan akses publik belum terbukti."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-17",
+        "nama": "Kantor Camat Simpang Alahan Mati",
+        "kategori": "pemerintahan",
+        "subkategori": "Kantor Pemerintahan Kecamatan",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Simpang",
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": "13.08.16 · Katalog BPS 1309072",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Nama kantor cocok dengan peta publik. Jorong kantor belum dikonfirmasi.",
+        "sumber_atribut": "https://www.pasamankab.go.id/kecamatan/simpang-alahan-mati",
+        "lat": -0.0063625,
+        "lon": 100.17095312,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Kantor%20Camat%20Simpang%20Alahan%20Mati%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · Plus Code X5VC+F94",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Pusat sel Plus Code X5VC+F94, bukan koordinat survei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.17095312,
+          -0.0063625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-18",
+        "nama": "Puskesmas Simpati",
+        "kategori": "kesehatan",
+        "subkategori": "Pusat Kesehatan Masyarakat",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Alahan Mati",
+        "jorong": null,
+        "alamat": "Jl. Kumpulan–Padang Sawah Km 7, Kecamatan Simpang Alahan Mati",
+        "kode_resmi": "13080200004",
+        "jam_layanan": null,
+        "kontak": "082386405851 (kontak situs)",
+        "deskripsi": "Puskesmas Simpati, Jl. Kumpulan–Padang Sawah Km 7. Hubungi fasilitas untuk memastikan jam dan layanan. Informasi jam di situs tidak konsisten.",
+        "sumber_atribut": "https://puskesmassimpati.pasamankab.go.id/",
+        "lat": -0.0187047,
+        "lon": 100.1667999,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Puskesmas%20Simpati%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · pin tempat",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Nama tempat dicocokkan dengan alamat kecamatan/kabupaten; belum disurvei.",
+        "sumber_kode": "https://regpus.kemkes.go.id/media/dokumen/publikasi/2023-11-30/KMK_No._HK.01.07-MENKES-2099-2023.pdf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.1667999,
+          -0.0187047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-19",
+        "nama": "Pasar Simpang",
+        "kategori": "ekonomi",
+        "subkategori": "Pasar Tradisional Kecamatan",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Simpang",
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Pasar Simpang disebut pada alamat Desa Wisata Simpang. Jam pasar dan titik pintu masuk belum terverifikasi.",
+        "sumber_atribut": "https://jadesta.kemenpar.go.id/desa/simpang",
+        "lat": 0.0057125,
+        "lon": 100.15595312,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Pasar%20Simpang%20Simpang%20Alahan%20Mati%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · Plus Code 2544+79P",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Pusat sel Plus Code 2544+79P, bukan koordinat survei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.15595312,
+          0.0057125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-20",
+        "nama": "SDN 01 Simpang Selatan",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Dasar Negeri",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Simpang",
+        "jorong": "Jorong Garagah",
+        "alamat": "Palak Tinggi, Jorong Garagah, Nagari Simpang",
+        "kode_resmi": "NPSN 10300930",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "NPSN 10300930; alamat registri Palak Tinggi, Jorong Garagah. Titik kementerian dan peta publik berbeda sekitar 358 m; konfirmasi gerbang.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/10300930",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "konflik",
+        "catatan_koordinat": "NPSN 10300930; alamat registri Palak Tinggi, Jorong Garagah. Titik kementerian dan peta publik berbeda sekitar 358 m; konfirmasi gerbang."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-21",
+        "nama": "SMPN 1 Simpang Alahan Mati",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Menengah Pertama Negeri",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Simpang",
+        "jorong": null,
+        "alamat": "Jl. Kumpulan–Padang Sawah Km 12, Nagari Simpang",
+        "kode_resmi": "NPSN 10300843",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "NPSN 10300843; alamat registri Jl. Kumpulan–Padang Sawah Km 12. Selisih titik sekitar 4,1 km; konfirmasi gerbang.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/10300843",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "konflik",
+        "catatan_koordinat": "NPSN 10300843; alamat registri Jl. Kumpulan–Padang Sawah Km 12. Selisih titik sekitar 4,1 km; konfirmasi gerbang."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-22",
+        "nama": "Masjid Darussalam",
+        "kategori": "ibadah",
+        "subkategori": "Masjid",
+        "fokus_utama": false,
+        "wilayah_nagari": null,
+        "jorong": "Jorong Tigo Kampung",
+        "alamat": "Kampung Kadok, Jorong Tigo Kampung (sumber historis)",
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Daftar masjid historis menyebut Darussalam, Kampung Kadok, Jorong Tigo Kampung. Kelas masjid dan pin belum terverifikasi.",
+        "sumber_atribut": "https://langgam.id/data-masjid-di-kecamatan-simpang-alahan-mati-pasaman",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Daftar masjid historis menyebut Darussalam, Kampung Kadok, Jorong Tigo Kampung. Kelas masjid dan pin belum terverifikasi."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-23",
+        "nama": "Garis Khatulistiwa (0°)",
+        "kategori": "wisata",
+        "subkategori": "Garis geografis",
+        "fokus_utama": false,
+        "wilayah_nagari": null,
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Lintang 0° adalah garis. Tidak ada penanda fisik terverifikasi; lihat layer Garis Khatulistiwa.",
+        "sumber_atribut": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query?where=WADMKK%3D%27Pasaman%27+AND+WADMKC%3D%27Simpang+Alahan+Mati%27&outFields=NAMOBJ%2CKDEPUM%2CStatus%2CUUPP%2CREMARK%2CMETADATA%2CLUASWH&outSR=4326&returnGeometry=true&f=geojson",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "bukan_titik",
+        "catatan_koordinat": "Lintang 0° adalah garis. Tidak ada penanda fisik terverifikasi; lihat layer Garis Khatulistiwa."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-24",
+        "nama": "Pemandian dan Lubuk Larangan Bulaan Indah",
+        "kategori": "wisata",
+        "subkategori": "Wisata dan konservasi sungai",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Simpang",
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": null,
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Pemandian dan lubuk larangan tercatat. ID 64443 merujuk Desa Wisata Simpang, bukan pin gerbang pemandian.",
+        "sumber_atribut": "https://jadesta.kemenpar.go.id/desa/simpang",
+        "lat": null,
+        "lon": null,
+        "sumber_koordinat": null,
+        "nama_sumber_koordinat": null,
+        "status_koordinat": "belum_terverifikasi",
+        "catatan_koordinat": "Pemandian dan lubuk larangan tercatat. ID 64443 merujuk Desa Wisata Simpang, bukan pin gerbang pemandian."
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-25",
+        "nama": "SMKN 1 Simpang Alahan Mati",
+        "kategori": "pendidikan",
+        "subkategori": "Sekolah Menengah Kejuruan Negeri",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Alahan Mati",
+        "jorong": null,
+        "alamat": "Jl. Kumpulan–Padang Sawah Km 7,5, Nagari Alahan Mati",
+        "kode_resmi": "NPSN 69754554",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Titik Kemendikdasmen berada di poligon BIG Alahan Mati, sekitar 32 m dari pin lama di Alahan Mati Hilia. Konfirmasi gerbang dan batas sebelum penggunaan lapangan.",
+        "sumber_atribut": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/69754554",
+        "lat": -0.0261,
+        "lon": 100.174,
+        "sumber_koordinat": "https://referensi.data.kemendikdasmen.go.id/satpen/detail/69754554",
+        "nama_sumber_koordinat": "Referensi Data Kemendikdasmen",
+        "status_koordinat": "sumber_registri",
+        "catatan_koordinat": "Titik Kemendikdasmen berada di poligon BIG Alahan Mati, sekitar 32 m dari pin lama di Alahan Mati Hilia. Konfirmasi gerbang dan batas sebelum penggunaan lapangan."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.174,
+          -0.0261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi-26",
+        "nama": "Kantor Wali Nagari Alahan Mati Hilia",
+        "kategori": "pemerintahan",
+        "subkategori": "Kantor Pemerintahan Nagari",
+        "fokus_utama": false,
+        "wilayah_nagari": "Nagari Alahan Mati Hilia",
+        "jorong": null,
+        "alamat": null,
+        "kode_resmi": "13.08.16.2003",
+        "jam_layanan": null,
+        "kontak": null,
+        "deskripsi": "Pin kantor berasal dari peta publik, bukan pin Desa Wisata Alahan Mati Hilia. Kontak dan jam kantor belum terverifikasi.",
+        "sumber_atribut": null,
+        "lat": -0.0306154,
+        "lon": 100.1836506,
+        "sumber_koordinat": "https://www.google.com/maps/search/?api=1&query=Kantor%20Wali%20Nagari%20Alahan%20Mati%20Hilia%20Pasaman",
+        "nama_sumber_koordinat": "Google Maps · pin tempat",
+        "status_koordinat": "sumber_publik",
+        "catatan_koordinat": "Nama tempat dicocokkan dengan alamat kecamatan/kabupaten; belum disurvei."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.1836506,
+          -0.0306154
+        ]
+      }
+    }
+  ]
+}
