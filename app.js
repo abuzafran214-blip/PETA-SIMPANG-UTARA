@@ -134,8 +134,8 @@
     const isMobile = window.innerWidth <= 820;
     return {
       maxWidth,
-      autoPanPaddingTopLeft: isMobile ? [12, 110] : [20, 106],
-      autoPanPaddingBottomRight: isMobile ? [12, 24] : [20, 36]
+      autoPanPaddingTopLeft: isMobile ? [12, 70] : [20, 106],
+      autoPanPaddingBottomRight: isMobile ? [12, 56] : [20, 36]
     };
   }
 
@@ -398,12 +398,7 @@
 
     let fillColor = props.color || "#1F6F52";
     if (state.thematicMetric !== "administrasi" && rangeInfo.meta.palette) {
-      fillColor = getChoroplethColor(
-        props[rangeInfo.meta.prop],
-        rangeInfo.min,
-        rangeInfo.max,
-        rangeInfo.meta.palette
-      );
+      fillColor = "#c4d9dc";
     }
 
     return {
@@ -431,10 +426,17 @@
             const p = feature.properties;
             polygonLayersById.set(p.id, layer);
             bindPolygonInteraction(feature, layer);
+            if (rangeInfo.meta.prop) {
+              const value = p[rangeInfo.meta.prop];
+              L.circleMarker(layer.getBounds().getCenter(), {
+                radius: Math.sqrt(value / 4400) * 32, interactive: false,
+                color: "#075951", weight: 2, fillColor: "#0a9486", fillOpacity: .58
+              }).addTo(labelLayerGroup);
+            }
             if (state.layersVisible.labels) {
               L.marker(layer.getBounds().getCenter(), { interactive: false, keyboard: false,
                 icon: L.divIcon({ className: "region-map-label", iconSize: [0, 0],
-                  html: `<span class="region-label-pill is-nagari">${escapeHtml(p.nama)}</span>` })
+                  html: `<span class="region-label-pill is-nagari">${escapeHtml(p.nama)}${rangeInfo.meta.prop ? " · " + formatNumber(p[rangeInfo.meta.prop]) : ""}</span>` })
               }).addTo(labelLayerGroup);
             }
           }
@@ -594,34 +596,22 @@
         )
         .join("");
     } else {
-      const pal = rangeInfo.meta.palette;
-      const step = (rangeInfo.max - rangeInfo.min) / pal.length;
-      const decimals = state.thematicMetric === "kepadatan" ? 0 : 0;
-      itemsHtml = pal
-        .map((hex, i) => {
-          const low = rangeInfo.min + step * i;
-          const high = rangeInfo.min + step * (i + 1);
-          return `
-          <div class="legend-row">
-            <span class="legend-swatch" style="background:${hex}"></span>
-            <span>${formatNumber(low, decimals)} – ${formatNumber(high, decimals)} ${escapeHtml(rangeInfo.meta.unit)}</span>
-          </div>`;
-        })
-        .join("");
+      itemsHtml = "Luas lingkaran sebanding dengan jumlah jiwa.";
     }
-
     legend.innerHTML = `
       <h3 class="legend-title">${escapeHtml(rangeInfo.meta.label)}</h3>
-      <div class="legend-list">${itemsHtml}</div>
+      <div class="legend-list">${state.layersVisible.nagari ? itemsHtml : "Batas disembunyikan"}</div>
+      <div id="pin-key"></div>
       <div class="legend-divider"></div>
       <div class="legend-list">
-        <div class="legend-row"><span class="legend-line" style="border-top-color:#29465c"></span><span>Batas indikatif (BIG)</span></div>
-        <div class="legend-row">
+        <div class="legend-row" id="boundary-key"><span class="legend-line" style="border-top-color:#29465c"></span><span>Batas indikatif (BIG)</span></div>
+        <div class="legend-row" id="equator-key">
           <span class="legend-line"></span>
           <span>Garis Khatulistiwa (0°00'00")</span>
         </div>
       </div>
     `;
+    updateKey();
   }
 
   function renderThematicChart(rangeInfo) {
@@ -688,9 +678,152 @@
     return ["Belum ada koordinat", "is-pending"];
   }
 
+  let gpsPoint = null;
+  let gpsMarker;
+  function distanceTo(p) { return gpsPoint.distanceTo([p.lat, p.lon]); }
+
+  function normalizeSearch(value) {
+    return value.toLowerCase().replace(/\bsdn\b|\bsekolah dasar negeri\b|\bsd negeri\b/g,"sd")
+      .replace(/\bmesjid\b/g,"masjid").replace(/\b0+(?=\d)/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  }
+
+  function nearWord(a,b) {
+    if (a.length < 5 || Math.abs(a.length-b.length)>1) return false;
+    let i=0;
+    while (i<a.length && a[i]===b[i]) i++;
+    return a.slice(i+Number(a.length>=b.length))===b.slice(i+Number(b.length>=a.length));
+  }
+
+  function updateKey() {
+    if (!$("pin-key")) return;
+    const cats = new Set(getFilteredPois().filter(hasSourcedPoint).map(f=>f.properties.kategori));
+    $("pin-key").innerHTML = state.layersVisible.poi ? [...cats].map(k =>
+      `<div class="legend-row"><span style="color:${CATEGORIES[k].color}">${CATEGORIES[k].svg}</span>${CATEGORIES[k].label}</div>`).join("") : "";
+    $("boundary-key").hidden = !state.layersVisible.nagari;
+    $("equator-key").hidden = !state.layersVisible.network;
+  }
+
+  function groupPins() {
+    const groups = [];
+    for (const pin of poiMarkersById.values()) {
+      const pt = map.project(pin.getLatLng());
+      const group = map.getZoom() < 16 && groups.find(g=>g.pt.distanceTo(pt)<44);
+      if (group) group.pins.push(pin);
+      else groups.push({pt,pins:[pin]});
+    }
+    const singles = new Set(groups.filter(g=>g.pins.length===1).map(g=>g.pins[0]));
+    poiLayerGroup.eachLayer(pin=>{ if (!singles.has(pin)) poiLayerGroup.removeLayer(pin); });
+    singles.forEach(pin=>{ if (!poiLayerGroup.hasLayer(pin)) pin.addTo(poiLayerGroup); });
+    for (const {pins} of groups) {
+      if (pins.length<2) continue;
+      const center = L.latLngBounds(pins.map(pin=>pin.getLatLng())).getCenter();
+      L.marker(center, {
+        title: pins.length+" lokasi · perbesar",
+        icon:L.divIcon({className:"pin-group",iconSize:[42,42],html:String(pins.length)})
+      }).on("click",()=>map.setView(center, Math.min(16,map.getZoom()+2))).addTo(poiLayerGroup);
+    }
+  }
+
+  function setupTools() {
+    map.on("zoomend",groupPins);
+    $("mobile-sidebar-toggle").addEventListener("click",()=>{
+      hideLegend();
+      $("close-layer-popover").click();
+      map.closePopup();
+    });
+    const mobile = matchMedia("(max-width: 820px)");
+    const tools = document.querySelector(".floating-toolbar");
+    const actions = document.querySelector(".floating-actions");
+    const extras = document.createElement("div");
+    extras.className = "extra-actions";
+    const pop = $("layer-popover");
+    pop.append(extras);
+    const legend = $("map-legend");
+    const toggle = $("legend-toggle");
+    function hideLegend() {
+      legend.classList.remove("expanded");
+      toggle.setAttribute("aria-expanded","false");
+    }
+    function layout() {
+      hideLegend();
+      $("close-layer-popover").click();
+      if (mobile.matches) {
+        pop.insertBefore(tools,extras);
+        extras.append(...[...actions.children].slice(1));
+        if (innerWidth <= 820) setMobileDrawerOpen(false);
+      } else {
+        actions.before(tools);
+        actions.append(...extras.children);
+      }
+      $("sidebar-panel").inert = mobile.matches && $("sidebar-panel").classList.contains("is-collapsed");
+    }
+    layout();
+    mobile.addEventListener("change",layout);
+    toggle.onclick = () => {
+      $("close-layer-popover").click();
+      toggle.setAttribute("aria-expanded",legend.classList.toggle("expanded"));
+    };
+    $("btn-layer-popover").addEventListener("click",hideLegend);
+    extras.addEventListener("click",()=> $("close-layer-popover").click());
+    tools.addEventListener("click",()=>{ if (mobile.matches) $("close-layer-popover").click(); });
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){hideLegend(); $("close-layer-popover").click();}
+    });
+    map.on("popupopen",()=>{
+      hideLegend();
+      $("close-layer-popover").click();
+      if(mobile.matches) setMobileDrawerOpen(false);
+    });
+    const local = state.data.lokasi.features.filter(f => f.properties.fokus_utama);
+    const pinned = local.filter(hasSourcedPoint).length;
+    $("coverage").textContent = `${pinned} dari ${local.length} entri memiliki pin · ${formatNumber(100*pinned/local.length,2)}%`;
+    $("coverage-meter").value = pinned / local.length;
+    if (!navigator.onLine) setBasemap("lokal");
+    window.addEventListener("offline", () => setBasemap("lokal"));
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready)
+        .then(() => { $("offline-note").textContent = "Peta Lokal dan data dasar siap digunakan luring."; })
+        .catch(() => { $("offline-note").textContent = "Penyimpanan luring tidak tersedia."; });
+    }
+    const filter = $("jorong-filter");
+    state.data.jorong.features.forEach(({properties:p})=>filter.add(new Option(p.nama,p.nama)));
+    filter.onchange = () => {
+      state.selectedRegionName = filter.value || null;
+      renderPoiListAndMarkers();
+    };
+    const btn = $("nearest");
+    const info = $("gps-info");
+    btn.onclick = () => {
+      if (gpsPoint) {
+        gpsMarker.remove();
+        gpsPoint = null;
+        btn.textContent = "Terdekat";
+        info.textContent = "Urutan awal dipulihkan. Posisi dihapus.";
+        renderPoiListAndMarkers();
+        return;
+      }
+      if (!navigator.geolocation) { info.textContent="GPS tidak tersedia."; return; }
+      info.textContent="Mencari posisi…";
+      btn.disabled=true;
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        btn.disabled=false;
+        gpsPoint=L.latLng(coords.latitude,coords.longitude);
+        gpsMarker=L.circleMarker(gpsPoint,{radius:8,color:"white",fillColor:"#1263cf",fillOpacity:1})
+          .bindTooltip("Posisi saya").addTo(map);
+        btn.textContent="Hapus GPS";
+        info.textContent="Urutan jarak lurus dari GPS · akurasi ±"+Math.round(coords.accuracy)+" m";
+        renderPoiListAndMarkers();
+        map.setView(gpsPoint,15);
+      },()=>{
+        btn.disabled=false;
+        info.textContent="Posisi tidak tersedia. Periksa izin lokasi dan koneksi HTTPS.";
+      },{timeout:12000});
+    };
+  }
+
   function getFilteredPois() {
     const all = state.data.lokasi ? state.data.lokasi.features : [];
-    const q = state.searchQuery.trim().toLowerCase();
+    const q = normalizeSearch(state.searchQuery);
 
     return all.filter((f) => {
       const p = f.properties;
@@ -702,8 +835,10 @@
         if (!matchJorong && !matchNagari) return false;
       }
       if (q) {
-        const hay = `${p.nama} ${p.subkategori} ${p.jorong} ${p.wilayah_nagari} ${p.alamat} ${p.kode_resmi} ${p.deskripsi}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const hay = normalizeSearch([p.nama, p.subkategori, p.jorong, p.wilayah_nagari, p.alamat,
+          p.kode_resmi, CATEGORIES[p.kategori]?.label, p.deskripsi].join(" "));
+        if (!q.split(" ").every(word => hay.split(" ").some(token =>
+          /^\d+$/.test(word) ? token === word : token.includes(word) || nearWord(word, token)))) return false;
       }
       return true;
     });
@@ -724,10 +859,8 @@
           <svg viewBox="0 0 36 44" width="34" height="40" aria-hidden="true">
             <path d="M18 2C9.7 2 3 8.7 3 17c0 10.6 15 24.5 15 24.5S33 27.6 33 17C33 8.7 26.3 2 18 2z" fill="${cat.color}" stroke="#FFFFFF" stroke-width="2.2"/>
             <circle cx="18" cy="17" r="9.5" fill="rgba(255,255,255,0.2)"/>
+            ${cat.svg.replace('<svg ', '<svg x="9" y="8" color="white" ').replace('width="15" height="15"', 'width="18" height="18"')}
           </svg>
-          <span style="position:absolute;top:9px;left:50%;transform:translateX(-50%);color:#fff;display:flex;pointer-events:none;">
-            ${cat.svg}
-          </span>
         </div>`
     });
   }
@@ -749,10 +882,15 @@
         </div>
       </div>
       <div class="popup-body">
-        <div class="popup-meta-row"><span>Wilayah</span><strong>${escapeHtml([p.jorong, p.wilayah_nagari].filter(Boolean).join(", ") || "Belum dikonfirmasi")}</strong></div>
+        ${p.id === "poi-13" ? '<p class="warning-note">Wilayah perlu konfirmasi. Registri mencatat Nagari Simpang.</p>' : ""}
+        <div class="popup-meta-row"><span>${p.id === "poi-13" ? "Poligon indikatif" : "Wilayah"}</span><strong>${escapeHtml([p.jorong, p.wilayah_nagari].filter(Boolean).join(", ") || "Belum dikonfirmasi")}</strong></div>
         <div class="popup-meta-row"><span>Alamat</span><strong>${escapeHtml(p.alamat || "Belum terverifikasi")}</strong></div>
         ${p.kode_resmi ? `<div class="popup-meta-row"><span>Kode / Ref</span><strong>${p.sumber_kode ? sourceLink(p.sumber_kode, p.kode_resmi) : escapeHtml(p.kode_resmi)}</strong></div>` : ""}
         ${p.kontak ? `<div class="popup-meta-row"><span>Kontak</span><strong>${escapeHtml(p.kontak)}</strong></div>` : ""}
+        <div class="popup-actions">
+          <a class="popup-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=${p.lat},${p.lon}">Petunjuk arah</a>
+          <button class="popup-btn" data-share="${escapeHtml(p.nama)} · ${gmapsUrl}">Bagikan</button>
+        </div>
         <p class="popup-desc">${escapeHtml(p.deskripsi)} ${sourceLink(p.sumber_atribut, "Sumber keterangan")}</p>
         <div class="popup-coords">Koordinat: ${formatLatLon(p.lat, p.lon)} (${p.lat}, ${p.lon})</div>
         <p class="popup-source"><a href="${escapeHtml(p.sumber_koordinat)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.nama_sumber_koordinat || "Sumber koordinat")}</a> · Belum disurvei lapangan</p>
@@ -780,7 +918,7 @@
     let html = `
       <button type="button" class="cat-chip ${state.activeCategory === "all" ? "is-active" : ""}" data-cat="all">
         <span>Semua</span>
-        <span class="cat-count">${counts.all}</span>
+        <span class="cat-count">${scoped.filter(hasSourcedPoint).length}/${counts.all}</span>
       </button>`;
 
     Object.entries(CATEGORIES).forEach(([key, meta]) => {
@@ -788,15 +926,17 @@
         <button type="button" class="cat-chip ${state.activeCategory === key ? "is-active" : ""}" data-cat="${key}">
           <span class="cat-dot" style="background:${meta.color}"></span>
           <span>${escapeHtml(meta.label)}</span>
-          <span class="cat-count">${counts[key] || 0}</span>
+          <span class="cat-count">${scoped.filter(f => f.properties.kategori === key && hasSourcedPoint(f)).length}/${counts[key] || 0}</span>
         </button>`;
     });
 
     container.innerHTML = html;
     container.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.cat === state.activeCategory);
       btn.addEventListener("click", () => {
         state.activeCategory = btn.dataset.cat;
         renderCategoryChips();
+        container.querySelector(`[data-cat="${state.activeCategory}"]`).focus({preventScroll:true});
         renderPoiListAndMarkers();
       });
     });
@@ -805,7 +945,8 @@
   function renderPoiListAndMarkers() {
     const matching = getFilteredPois();
     const sourced = matching.filter(hasSourcedPoint);
-    const filtered = state.showUnlocated || state.searchQuery.trim() ? [...sourced, ...matching.filter((f) => !hasSourcedPoint(f))] : sourced;
+    if (gpsPoint) sourced.sort((a,b) => distanceTo(a.properties) - distanceTo(b.properties));
+    const filtered = state.showUnlocated || state.searchQuery.trim() || state.activeCategory !== "all" || state.selectedRegionName ? [...sourced, ...matching.filter((f) => !hasSourcedPoint(f))] : sourced;
     $("poi-quality").textContent = `${sourced.length} titik bersumber · ${matching.length - sourced.length} tanpa pin`;
     if (map && poiLayerGroup) {
       poiLayerGroup.clearLayers();
@@ -830,12 +971,16 @@
             bindPopupButtonHandlers();
           });
 
-          marker.addTo(poiLayerGroup);
+
           poiMarkersById.set(p.id, marker);
         });
       }
     }
 
+    if (map) groupPins();
+    updateKey();
+    $("show-unlocated").closest("label").hidden = Boolean(state.activeCategory !== "all" || state.searchQuery.trim() || state.selectedRegionName);
+    $("jorong-filter").value = state.selectedRegionName?.startsWith("Jorong ") ? state.selectedRegionName : "";
     // Update header count & reset button
     const hasFilter =
       state.activeCategory !== "all" ||
@@ -870,10 +1015,10 @@
               <span class="poi-badge-icon" style="background:${cat.color}">${cat.svg}</span>
               <div class="poi-card-body">
                 <h3 class="poi-card-title">${escapeHtml(p.nama)}</h3>
-                <p class="poi-card-meta">${escapeHtml([p.jorong, p.subkategori].filter(Boolean).join(" · "))}</p>
+                <p class="poi-card-meta">${gpsPoint && hasSourcedPoint(f) ? formatNumber(distanceTo(p)/1000,2) + " km · " : ""}${escapeHtml([p.jorong, p.subkategori].filter(Boolean).join(" · "))}</p>
                 <div class="poi-card-tags">
                   <span class="poi-mini-tag ${p.fokus_utama ? "is-utara" : ""}">
-                    ${escapeHtml(p.wilayah_nagari || "Wilayah belum dikonfirmasi")}
+                    ${p.id === "poi-13" ? "Wilayah perlu konfirmasi" : escapeHtml(p.wilayah_nagari || "Wilayah belum dikonfirmasi")}
                   </span>
                   <span class="poi-mini-tag ${statusClass}">${status}</span>
                 </div>
@@ -922,6 +1067,15 @@
   }
 
   function bindPopupButtonHandlers() {
+    document.querySelectorAll("[data-share]").forEach(btn => {
+      btn.onclick = async () => {
+        const text = btn.dataset.share;
+        try {
+          if (navigator.share) await navigator.share({text});
+          else { await navigator.clipboard.writeText(text); showToast("Tautan disalin"); }
+        } catch (e) { if (e.name !== "AbortError") window.prompt("Salin lokasi", text); }
+      };
+    });
     document.querySelectorAll("[data-copy-coords]").forEach((btn) => {
       btn.onclick = async () => {
         const txt = btn.dataset.copyCoords;
@@ -1086,6 +1240,9 @@
   function redrawMeasurement() {
     measureLayerGroup.clearLayers();
     if (state.measurePoints.length > 0) {
+      if (state.measurePoints.length >= 3) L.polygon(state.measurePoints, {
+        color:"#99401b", weight:1, fillOpacity:.14, interactive:false
+      }).addTo(measureLayerGroup);
       L.polyline(state.measurePoints, {
         color: "#CE4B27",
         weight: 3.5,
@@ -1123,9 +1280,15 @@
       totalMeters += map.distance(pts[i - 1], pts[i]);
     }
     const km = totalMeters / 1000;
+    // Spherical area for a simple polygon with an implicit closing edge.
+    const rad = Math.PI / 180;
+    const area = Math.abs(pts.reduce((sum, a, i) => {
+      const b = pts[(i+1) % pts.length];
+      return sum + (b.lng-a.lng)*rad*(Math.sin(a.lat*rad)+Math.sin(b.lat*rad));
+    },0)) * 6371000 ** 2 / 2;
 
     $("measure-total-text").textContent = `${formatNumber(km, 2)} km (${formatNumber(Math.round(totalMeters))} m)`;
-    $("measure-eta-text").textContent = `${pts.length} titik · jumlah jarak antartitik, bukan rute jalan`;
+    $("measure-eta-text").textContent = `${pts.length} titik · garis lurus${pts.length >= 3 ? " · luas perkiraan " + formatNumber(area/10000, 3) + " ha" : " · tambah titik untuk luas"}`;
   }
 
   // --------------------------------------------------------------------------
@@ -1146,6 +1309,7 @@
   }
 
   function setScope(scopeKey, shouldZoom = false) {
+    if (scopeKey !== state.scope && shouldZoom) state.selectedRegionName = null;
     state.scope = scopeKey;
     $("scope-utara").classList.toggle("is-active", scopeKey === "utara");
     $("scope-kecamatan").classList.toggle("is-active", scopeKey === "kecamatan");
@@ -1180,6 +1344,7 @@
     const panel = $("sidebar-panel");
     const btn = $("mobile-sidebar-toggle");
     panel.classList.toggle("is-collapsed", !isOpen);
+    panel.inert = window.innerWidth <= 820 && !isOpen;
     btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     $("mobile-toggle-label").textContent = isOpen ? "Tutup Panel" : "Menu Peta";
     if (map) {
@@ -1231,6 +1396,10 @@
     // Thematic metric select
     $("thematic-metric-select").addEventListener("change", (e) => {
       state.thematicMetric = e.target.value;
+      if (map && state.thematicMetric !== "administrasi") {
+        map.closePopup();
+        focusKecamatan();
+      }
       renderPolygons();
     });
 
@@ -1275,6 +1444,7 @@
     });
     $("chk-layer-network").addEventListener("change", (e) => {
       state.layersVisible.network = e.target.checked;
+      updateKey();
       if (map && networkLayerGroup) renderNetworkLayer();
     });
 
@@ -1398,6 +1568,7 @@
 
     try {
       initMap();
+      setupTools();
       renderPolygons();
       renderNetworkLayer();
       renderPoiListAndMarkers();

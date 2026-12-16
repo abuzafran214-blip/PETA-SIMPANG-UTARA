@@ -13,3 +13,21 @@ WebGIS statis untuk Nagari Simpang Utara dan Kecamatan Simpang Alahan Mati, Kabu
 [Leaflet 1.9.4](https://github.com/Leaflet/Leaflet/tree/v1.9.4) dimuat dari `vendor/leaflet.js` dan `vendor/leaflet.css`, tanpa CDN atau instalasi npm. File JavaScript, CSS, dan ikon cocok dengan paket resmi `leaflet@1.9.4`. Lisensi: [BSD 2-Clause](vendor/LEAFLET-LICENSE.txt).
 
 Rincian dan tautan sumber: [Catatan koreksi](KOREKSI-DATA.html). Untuk pembaruan data, sinkronkan `data/spatial-data.js` dengan empat GeoJSON. Urutan koordinat GeoJSON adalah bujur, lintang. Uji konsistensi: `python tests/check-data.py`.
+## Revisi 16 Desember 2026
+
+Buka menu Layer pada HP untuk memilih peta dasar, mengukur, mengubah cakupan, mencetak, atau membuka layar penuh. Pilih Legenda untuk membaca simbol. Angka pada kelompok pin menunjukkan jumlah lokasi. Ketuk angka untuk memperbesar.
+
+Pencarian menerima SDN 09, SD 9, SD Negeri 09 dan variasi ejaan ringan. Filter jorong menggunakan atribut yang tercatat. Entri yang belum diketahui jorongnya tetap tersedia melalui Semua jorong. Lokasi tanpa koordinat muncul ketika kategori, pencarian atau wilayah dipilih. Tombol Terdekat meminta izin lokasi dan mengurutkan pin menurut jarak lurus. Hapus GPS menghapus posisi dari peta. Arah perjalanan dibuka di Google Maps. Koreksi melalui email membuka draf yang perlu diperiksa pengguna.
+
+Lingkaran penduduk menyatakan jumlah jiwa. Pusat lingkaran mewakili area nagari dan bukan titik permukiman. Untuk perkiraan luas, ketuk minimal tiga titik berurutan tanpa menyilangkan garis. Jarak mengikuti urutan titik. Luas menyertakan sisi penutup. Hasil tidak untuk penetapan batas.
+
+Pada HTTPS atau localhost, buka Profil & Data dan tunggu pemberitahuan kesiapan luring sebelum memutus internet. Cache hanya mencakup aplikasi dan data bawaan. Citra, petunjuk arah dan sumber eksternal memerlukan internet. Naikkan versi cache di sw.js setiap memperbarui paket. Pertahankan struktur folder saat menerbitkan di GitHub Pages.
+
+## Patokan revisi lanjutan
+
+- Verifikasi 11 entri tanpa pin bersama nagari. Catat koordinat, foto dengan izin, nama resmi, kontak publik, jam layanan, tanggal dan sumber. Pastikan alamat administratif SD Negeri 09 sebelum mengubah statusnya.
+- Validasi batas empat jorong dengan pemerintah nagari. Lengkapi KK, luas, penggunaan lahan dan kepadatan hanya setelah sumber tersedia. Pertahankan penjelasan status batas BIG.
+- Prioritaskan survei kesehatan, UMKM, pertanian, fasilitas umum, infrastruktur, lingkungan, wisata dan program KKN. Gunakan sumber instansi untuk informasi bencana.
+- Evaluasi saran pencarian otomatis, label peta dasar, QR, bahasa Minangkabau, tren penduduk, citra lintas waktu dan instalasi PWA.
+- Uji perangkat fisik, jaringan lambat, akses keyboard, kontras, hasil cetak, impor dan ekspor. Catat tanggal pemutakhiran per dataset. Tetapkan operator dan pelatihan sebelum serah terima.
+- Jalankan python tests/check-data.py sebelum publikasi. Perbarui uji dan bundel data bersama bila ada hasil survei baru.

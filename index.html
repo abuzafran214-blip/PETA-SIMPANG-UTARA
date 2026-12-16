@@ -142,6 +142,12 @@
           </div>
 
           <!-- Category Filter Chips -->
+          <div class="local-tools">
+            <select id="jorong-filter" aria-label="Filter berdasarkan jorong"><option value="">Semua jorong</option></select>
+            <button id="nearest" type="button">Terdekat</button>
+          </div>
+          <small id="gps-info" role="status">Terdekat memakai GPS saat diminta. Jarak garis lurus.</small>
+          <p class="ratio-guide">Pin / total entri dalam cakupan</p>
           <div id="category-chips" class="category-chips" role="group" aria-label="Filter Kategori Lokasi">
             <!-- Populated dynamically by app.js -->
           </div>
@@ -153,7 +159,7 @@
 
           <div class="quality-strip">
             <p id="poi-quality" aria-live="polite"></p>
-            <label class="quality-option"><input id="show-unlocated" type="checkbox" /> Tampilkan entri tanpa titik</label>
+            <label class="quality-option"><input id="show-unlocated" type="checkbox" /> Sertakan tanpa pin di daftar utama</label>
           </div>
           <!-- Results Count + Reset Region Filter -->
           <div class="list-header-bar">
@@ -170,7 +176,7 @@
         <!-- TAB 2: Peta Tematik -->
         <section id="tab-tematik" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tematik" hidden>
           <div class="control-block">
-            <label for="thematic-metric-select" class="control-label">Mode Peta Tematik (Choropleth)</label>
+            <label for="thematic-metric-select" class="control-label">Tema peta</label>
             <select id="thematic-metric-select" class="select-input">
               <option value="administrasi">Pembagian Wilayah Administratif</option>
               <option value="penduduk">Penduduk · Semester I 2026</option>
@@ -324,6 +330,13 @@
             </div>
           </article>
 
+          <section class="coverage-panel">
+            <h3>Cakupan lokasi Simpang Utara</h3>
+            <p id="coverage"></p>
+            <progress id="coverage-meter" max="1" value="0" aria-label="Persentase entri dengan pin"></progress>
+            <p id="offline-note">Peta Lokal tersedia dalam paket unduhan.</p>
+            <a href="mailto:simpangutara2022@gmail.com?subject=Koreksi%20Atlas%20Pasaman&amp;body=Nama%20lokasi%3A%20%0AJorong%3A%20%0AKoreksi%3A%20%0ASumber%3A%20">Usulkan koreksi melalui email nagari</a>
+          </section>
           <footer class="data-sources-note">
             <strong>Status data:</strong> Batas nagari dari BIG, penduduk dari BPS, koordinat dari registri atau peta publik. Entri tanpa pin tetap ada di daftar. <a href="KOREKSI-DATA.html" target="_blank" rel="noopener">Catatan koreksi dan sumber</a>.
           </footer>
@@ -350,7 +363,7 @@
           <button id="bm-topo" class="tool-pill" type="button" data-basemap="topo" title="Peta Kontur & Topografi">
             Topografi
           </button>
-          <button id="bm-terang" class="tool-pill" type="button" data-basemap="terang" title="Peta Minimalis untuk Choropleth">
+          <button id="bm-terang" class="tool-pill" type="button" data-basemap="terang" title="Peta Minimalis untuk data tematik">
             Minimalis
           </button>
           <button id="bm-lokal" class="tool-pill" type="button" data-basemap="lokal" title="Kanvas Kartografi Lokal (Tanpa Koneksi Tile Luar)">
@@ -360,7 +373,7 @@
 
         <!-- Action Utility Buttons -->
         <div class="floating-actions">
-          <button id="btn-layer-popover" class="icon-fab" type="button" aria-expanded="false" aria-controls="layer-popover" title="Kelola Layer Peta">
+          <button id="btn-layer-popover" aria-label="Layer dan alat peta" class="icon-fab" type="button" aria-expanded="false" aria-controls="layer-popover" title="Kelola Layer Peta">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polygon points="12 2 2 7 12 12 22 7 12 2" />
               <polyline points="2 17 12 22 22 17" />
@@ -369,7 +382,7 @@
             <span class="fab-label">Layer</span>
           </button>
 
-          <button id="btn-measure-distance" class="icon-fab" type="button" aria-pressed="false" title="Ukur Jarak di Peta">
+          <button id="btn-measure-distance" class="icon-fab" type="button" aria-pressed="false" title="Ukur jarak dan luas di peta">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z" />
               <path d="m7.5 10.5 2 2" />
@@ -377,7 +390,7 @@
               <path d="m13.5 4.5 2 2" />
               <path d="m4.5 13.5 2 2" />
             </svg>
-            <span class="fab-label">Ukur Jarak</span>
+            <span class="fab-label">Jarak &amp; luas</span>
           </button>
 
           <button id="btn-focus-utara" class="icon-fab" type="button" title="Fokus ke Nagari Simpang Utara">
@@ -459,6 +472,7 @@
       </div>
 
       <!-- Dynamic Map Legend (Bottom Right) -->
+      <button type="button" id="legend-toggle" aria-controls="map-legend" aria-expanded="false">Legenda</button>
       <div id="map-legend" class="map-legend" aria-label="Legenda Peta">
         <!-- Populated dynamically by app.js -->
       </div>
