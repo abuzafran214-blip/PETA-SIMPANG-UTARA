@@ -31,3 +31,11 @@ Pada HTTPS atau localhost, buka Profil & Data dan tunggu pemberitahuan kesiapan 
 - Evaluasi saran pencarian otomatis, label peta dasar, QR, bahasa Minangkabau, tren penduduk, citra lintas waktu dan instalasi PWA.
 - Uji perangkat fisik, jaringan lambat, akses keyboard, kontras, hasil cetak, impor dan ekspor. Catat tanggal pemutakhiran per dataset. Tetapkan operator dan pelatihan sebelum serah terima.
 - Jalankan python tests/check-data.py sebelum publikasi. Perbarui uji dan bundel data bersama bila ada hasil survei baru.
+
+## Peta dasar Minimalis
+
+Minimalis menggambar jalan dan aliran air dari berkas lokal `data/minimalis.js` melalui kanvas Leaflet. Mode Lokal tetap menyediakan kisi koordinat. Setelah cache aplikasi siap, kedua mode dapat digunakan tanpa jaringan. Peta dasar daring lain tetap memerlukan koneksi.
+
+Sumber geometri © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), diambil 16 Desember 2026 melalui [API peta](https://api.openstreetmap.org/api/0.6/map.json?bbox=100.06,-0.14,100.27,0.09). Ekstrak dalam `data/minimalis.js` tersedia di bawah [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Ekstrak hanya memuat garis terpilih, dikelompokkan menurut jenis dan dibulatkan ke enam desimal. Berkas tersebut tidak berisi profil kontributor.
+
+Cakupan tampilan jalan dan aliran air dibatasi pada 100,06–100,27° BT dan 0,14° LS sampai 0,09° LU. Di luar cakupan, latar tetap polos. Jalur kecil muncul mulai zoom 14. Kelengkapan mengikuti data OpenStreetMap. Warna poligon dan status batas tetap mengikuti data BIG.

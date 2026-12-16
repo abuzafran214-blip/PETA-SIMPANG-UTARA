@@ -334,6 +334,7 @@
             <h3>Cakupan lokasi Simpang Utara</h3>
             <p id="coverage"></p>
             <progress id="coverage-meter" max="1" value="0" aria-label="Persentase entri dengan pin"></progress>
+            <p>Minimalis memuat jalan dan aliran air di sekitar Simpang Alahan Mati. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL. Cakupan terbatas.</p>
             <p id="offline-note">Peta Lokal tersedia dalam paket unduhan.</p>
             <a href="mailto:simpangutara2022@gmail.com?subject=Koreksi%20Atlas%20Pasaman&amp;body=Nama%20lokasi%3A%20%0AJorong%3A%20%0AKoreksi%3A%20%0ASumber%3A%20">Usulkan koreksi melalui email nagari</a>
           </section>
@@ -363,7 +364,7 @@
           <button id="bm-topo" class="tool-pill" type="button" data-basemap="topo" title="Peta Kontur & Topografi">
             Topografi
           </button>
-          <button id="bm-terang" class="tool-pill" type="button" data-basemap="terang" title="Peta Minimalis untuk data tematik">
+          <button id="bm-terang" class="tool-pill" type="button" data-basemap="terang" title="Minimalis · jalan dan aliran air lokal dari OpenStreetMap">
             Minimalis
           </button>
           <button id="bm-lokal" class="tool-pill" type="button" data-basemap="lokal" title="Kanvas Kartografi Lokal (Tanpa Koneksi Tile Luar)">
@@ -494,6 +495,7 @@
   <!-- Pre-bundled GeoJSON fallback so file:// works without CORS -->
   <script src="data/spatial-data.js"></script>
   <!-- Main Application Logic -->
+  <script src="data/minimalis.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

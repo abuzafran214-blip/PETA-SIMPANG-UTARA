@@ -236,6 +236,70 @@
   // --------------------------------------------------------------------------
   // Map Initialization & Basemaps
   // --------------------------------------------------------------------------
+  // Project the local OSM extract once. Draw only lines intersecting each tile.
+  function createMinimalLayer() {
+    const {lines,bounds} = window.ATLAS_LINES;
+    const project = point => L.CRS.EPSG3857.latLngToPoint(L.latLng(point), 0);
+    const extent = L.bounds(project([bounds.maxlat,bounds.minlon]), project([bounds.minlat,bounds.maxlon]));
+    const paths = {};
+    for (const [key,ways] of Object.entries(lines)) {
+      paths[key] = ways.map(way => {
+        const points = way.map(project);
+        return {points, box:L.bounds(points)};
+      });
+    }
+    const Minimal = L.GridLayer.extend({
+      createTile(coords) {
+        const tile = document.createElement("canvas");
+        const size = this.getTileSize().x;
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+        tile.width = tile.height = Math.round(size * ratio);
+        const ctx = tile.getContext("2d");
+        ctx.scale(tile.width/size,tile.height/size);
+        ctx.fillStyle = "#f6f8f8";
+        ctx.fillRect(0,0,size,size);
+        const scale = 2 ** coords.z;
+        const origin = coords.scaleBy(this.getTileSize());
+        const box = L.bounds(origin.subtract([8,8]).divideBy(scale),origin.add([size+8,size+8]).divideBy(scale));
+        if (!extent.intersects(box)) return tile;
+        const start = extent.min.multiplyBy(scale).subtract(origin);
+        const end = extent.max.multiplyBy(scale).subtract(origin);
+        ctx.beginPath();
+        ctx.rect(start.x,start.y,end.x-start.x,end.y-start.y);
+        ctx.clip();
+        ctx.lineJoin = ctx.lineCap = "round";
+        const factor = Math.min(5, 1.32 ** (coords.z-13));
+        function stroke(key, color, width) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(.65,width*factor);
+          ctx.beginPath();
+          for (const line of paths[key]) {
+            if (!line.box.intersects(box)) continue;
+            for (const [i,p] of line.points.entries()) {
+              const x = p.x*scale-origin.x, y = p.y*scale-origin.y;
+              if (i===0) ctx.moveTo(x,y);
+              else ctx.lineTo(x,y);
+            }
+          }
+          ctx.stroke();
+        }
+        stroke("stream","#a3d2e5",1.4);
+        stroke("river","#77b8d7",2.6);
+        if (coords.z >= 14) stroke("minor","#c9d1d4",.85);
+        if (coords.z >= 12) stroke("street","#aebac0",1.2);
+        stroke("main","#93a4ab",2.8);
+        stroke("main","#ffffff",1.35);
+        if (coords.z >= 15) stroke("street","#ffffff",.65);
+        return tile;
+      }
+    });
+    return new Minimal({
+      zIndex:1, opacity:1,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL'
+    });
+  }
+
+
   function initMap() {
     if (typeof L === "undefined") {
       throw new Error("Library peta Leaflet gagal dimuat.");
@@ -259,6 +323,7 @@
     let fallbackNotified = false;
     function attachTileFallback(tileLayer) {
       tileLayer.on("tileerror", () => {
+        if (!map.hasLayer(tileLayer)) return;
         tileErrorCount += 1;
         if (tileErrorCount >= 4 && !fallbackNotified && state.basemap !== "lokal") {
           fallbackNotified = true;
@@ -311,23 +376,13 @@
       })
     );
 
-    const cartoLight = attachTileFallback(
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        maxZoom: 19,
-        zIndex: 1,
-        subdomains: "abcd",
-        errorTileUrl: TRANSPARENT_PIXEL,
-        attribution: "&copy; OpenStreetMap &copy; CARTO"
-      })
-    );
-
     const localBasemap = createLocalCartoGridLayer(1);
 
     basemapLayers = {
       jalan: osm,
       satelit: esriSat,
       topo: topo,
-      terang: cartoLight,
+      terang: window.ATLAS_LINES ? createMinimalLayer() : createLocalCartoGridLayer(1),
       lokal: localBasemap
     };
 
@@ -368,6 +423,7 @@
     if (!map || !basemapLayers[key] || state.basemap === key) return;
     map.removeLayer(basemapLayers[state.basemap]);
     state.basemap = key;
+    map.getContainer().classList.toggle("minimal", key === "terang");
     basemapLayers[key].addTo(map);
 
     document.querySelectorAll("[data-basemap]").forEach((btn) => {
@@ -779,10 +835,10 @@
     $("coverage").textContent = `${pinned} dari ${local.length} entri memiliki pin · ${formatNumber(100*pinned/local.length,2)}%`;
     $("coverage-meter").value = pinned / local.length;
     if (!navigator.onLine) setBasemap("lokal");
-    window.addEventListener("offline", () => setBasemap("lokal"));
+    window.addEventListener("offline", () => { if (state.basemap !== "terang") setBasemap("lokal"); });
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready)
-        .then(() => { $("offline-note").textContent = "Peta Lokal dan data dasar siap digunakan luring."; })
+        .then(() => { $("offline-note").textContent = "Peta Minimalis, Lokal, dan data dasar siap digunakan luring."; })
         .catch(() => { $("offline-note").textContent = "Penyimpanan luring tidak tersedia."; });
     }
     const filter = $("jorong-filter");

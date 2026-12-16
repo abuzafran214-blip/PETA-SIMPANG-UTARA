@@ -135,3 +135,9 @@
 .coverage-panel a {color:#075951;text-decoration:underline}
 @media (min-width:821px) and (max-width:1220px) {.atlas-map-label {display:none}}
 @media print {.local-tools,#gps-info,.ratio-guide,.quality-strip,#legend-toggle {display:none!important}}
+.minimal .region-label-pill.is-nagari {
+  background:#ffffffed; color:#183647; border:1px solid #c6d4da;
+  border-radius:6px; box-shadow:0 1px 3px #203d521c;
+}
+.minimal .leaflet-tile { image-rendering:auto }
+@media print { .minimal { print-color-adjust:exact; -webkit-print-color-adjust:exact } }
