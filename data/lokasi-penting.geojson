@@ -53,7 +53,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Entri usulan. Keberadaan gedung dan hubungan antara Balai Adat, KAN, serta BAMUS perlu konfirmasi nagari."
+        "catatan_koordinat": "Entri usulan. Keberadaan gedung dan hubungan antara Balai Adat, KAN, serta BAMUS perlu konfirmasi nagari.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 7,
+        "uji_survei": "Bedakan lembaga Balai Adat, KAN dan BAMUS dari bangunan; jangan asumsikan satu tempat.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -109,7 +113,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Entri usulan. Identitas BUMNag dan koperasi serta apakah keduanya satu lokasi belum terverifikasi."
+        "catatan_koordinat": "Entri usulan. Identitas BUMNag dan koperasi serta apakah keduanya satu lokasi belum terverifikasi.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 8,
+        "uji_survei": "Konfirmasi nama resmi BUMNag dan koperasi tani serta apakah alamatnya sama.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -134,7 +142,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "konflik",
-        "catatan_koordinat": "NPSN 10301050; alamat registri Kp. Pinang No. 152. Titik kementerian dan peta publik berbeda sekitar 18 km; konfirmasi gerbang."
+        "catatan_koordinat": "NPSN 10301050; alamat registri Kp. Pinang No. 152. Titik kementerian dan peta publik berbeda sekitar 18 km; konfirmasi gerbang.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 1,
+        "uji_survei": "SDN 03: konfirmasi gerbang, nama/NPSN (10301050), jorong, dan konflik koordinat registri/publik.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -159,7 +171,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Keberadaan bangunan pos pelayanan belum dikonfirmasi; nama jorong terdaftar di BPS."
+        "catatan_koordinat": "Keberadaan bangunan pos pelayanan belum dikonfirmasi; nama jorong terdaftar di BPS.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 5,
+        "uji_survei": "Pastikan bangunan Pos Pelayanan Mudiak Simpang dan apakah layanan rutin berjalan.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -215,7 +231,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Entri usulan. Poskesri dan Posyandu perlu dicocokkan dengan daftar jejaring Dinkes; belum pasti satu lokasi."
+        "catatan_koordinat": "Entri usulan. Poskesri dan Posyandu perlu dicocokkan dengan daftar jejaring Dinkes; belum pasti satu lokasi.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 6,
+        "uji_survei": "Konfirmasi nama Poskesri/Posyandu Mudiak; pisah entri jika berbeda lokasi.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -240,7 +260,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Entri usulan kawasan. Nama sentra, luasan, dan batas belum terbukti; bukan titik tunggal."
+        "catatan_koordinat": "Entri usulan kawasan. Nama sentra, luasan, dan batas belum terbukti; bukan titik tunggal.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 10,
+        "uji_survei": "Konfirmasi nama dan cakupan area kakao/karet Mudiak; jangan buat pin sewenang-wenang.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -296,7 +320,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Nama masjid dan Bancah Laweh didukung portal nagari. Lokasi bangunan belum terverifikasi."
+        "catatan_koordinat": "Nama masjid dan Bancah Laweh didukung portal nagari. Lokasi bangunan belum terverifikasi.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 3,
+        "uji_survei": "Verifikasi papan nama dan akses masuk Masjid Al-Yatim di Bancah Laweh.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -321,7 +349,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Entri usulan kawasan. Luasan, jaringan irigasi, dan status LP2B belum terbukti."
+        "catatan_koordinat": "Entri usulan kawasan. Luasan, jaringan irigasi, dan status LP2B belum terbukti.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 11,
+        "uji_survei": "Konfirmasi area/jaringan padi dan irigasi Bancah Laweh; jangan asumsikan status atau peruntukan lahan.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -377,7 +409,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "konflik",
-        "catatan_koordinat": "Belum terbukti sama dengan Puskesmas Pembantu Simpang. Konfirmasi identitas unit sebelum memasang pin."
+        "catatan_koordinat": "Belum terbukti sama dengan Puskesmas Pembantu Simpang. Konfirmasi identitas unit sebelum memasang pin.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 2,
+        "uji_survei": "Konfirmasi nomenklatur Pustu/Poskesri pada kantor nagari dan Puskesmas Simpati; satu lokasi atau terpisah?",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -402,7 +438,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Portal nagari menyebut Kampung Sianok, Jorong Simpang Tigo. Titik bangunan belum terverifikasi."
+        "catatan_koordinat": "Portal nagari menyebut Kampung Sianok, Jorong Simpang Tigo. Titik bangunan belum terverifikasi.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 4,
+        "uji_survei": "Verifikasi papan nama dan akses masuk Masjid Istiqomah Sianok di Jorong Simpang Tigo.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -427,7 +467,11 @@
         "sumber_koordinat": null,
         "nama_sumber_koordinat": null,
         "status_koordinat": "belum_terverifikasi",
-        "catatan_koordinat": "Nama Batang Marambuang didukung sumber. Titik jembatan, tepian wisata dan akses publik belum terbukti."
+        "catatan_koordinat": "Nama Batang Marambuang didukung sumber. Titik jembatan, tepian wisata dan akses publik belum terbukti.",
+        "status_survei": "kandidat_belum_diverifikasi",
+        "prioritas_survei": 9,
+        "uji_survei": "Bedakan jembatan dan usulan objek wisata Batang Marambuang; konfirmasi akses publik.",
+        "tanggal_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
