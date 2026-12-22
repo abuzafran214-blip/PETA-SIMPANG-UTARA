@@ -1200,7 +1200,7 @@
         "Status Survei",
         "Prioritas Survei",
         "Uji Survei",
-        "Tanggal Rencana Survei"
+        "Tanggal Pembaruan Rencana Survei"
       ]
     ];
     state.data.lokasi.features.forEach((f) => {
@@ -1224,7 +1224,7 @@
         p.status_survei,
         p.prioritas_survei,
         p.uji_survei,
-        p.tanggal_rencana_survei
+        p.tanggal_pembaruan_rencana_survei
       ]);
     });
 
