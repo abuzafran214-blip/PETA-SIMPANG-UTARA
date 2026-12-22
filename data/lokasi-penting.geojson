@@ -57,7 +57,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 7,
         "uji_survei": "Bedakan lembaga Balai Adat, KAN dan BAMUS dari bangunan; jangan asumsikan satu tempat.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -117,7 +117,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 8,
         "uji_survei": "Konfirmasi nama resmi BUMNag dan koperasi tani serta apakah alamatnya sama.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -146,7 +146,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 1,
         "uji_survei": "SDN 03: konfirmasi gerbang, nama/NPSN (10301050), jorong, dan konflik koordinat registri/publik.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -175,7 +175,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 5,
         "uji_survei": "Pastikan bangunan Pos Pelayanan Mudiak Simpang dan apakah layanan rutin berjalan.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -235,7 +235,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 6,
         "uji_survei": "Konfirmasi nama Poskesri/Posyandu Mudiak; pisah entri jika berbeda lokasi.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -264,7 +264,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 10,
         "uji_survei": "Konfirmasi nama dan cakupan area kakao/karet Mudiak; jangan buat pin sewenang-wenang.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -324,7 +324,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 3,
         "uji_survei": "Verifikasi papan nama dan akses masuk Masjid Al-Yatim di Bancah Laweh.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -353,7 +353,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 11,
         "uji_survei": "Konfirmasi area/jaringan padi dan irigasi Bancah Laweh; jangan asumsikan status atau peruntukan lahan.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -413,7 +413,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 2,
         "uji_survei": "Konfirmasi nomenklatur Pustu/Poskesri pada kantor nagari dan Puskesmas Simpati; satu lokasi atau terpisah?",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -442,7 +442,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 4,
         "uji_survei": "Verifikasi papan nama dan akses masuk Masjid Istiqomah Sianok di Jorong Simpang Tigo.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
@@ -471,7 +471,7 @@
         "status_survei": "kandidat_belum_diverifikasi",
         "prioritas_survei": 9,
         "uji_survei": "Bedakan jembatan dan usulan objek wisata Batang Marambuang; konfirmasi akses publik.",
-        "tanggal_rencana_survei": "2026-12-22"
+        "tanggal_pembaruan_rencana_survei": "2026-12-22"
       },
       "geometry": null
     },
