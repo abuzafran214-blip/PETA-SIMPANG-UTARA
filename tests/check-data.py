@@ -43,7 +43,7 @@ assert [f['properties']['id'] for f in sorted(survey, key=lambda f: f['propertie
 for f in survey:
     p = f['properties']
     assert f['geometry'] is p['lat'] is p['lon'] is None and p['fokus_utama']
-    assert p['uji_survei'] and p['tanggal_rencana_survei'] == '2026-12-22'
+    assert p['uji_survei'] and p['tanggal_pembaruan_rencana_survei'] == '2026-12-22'
     assert p['status_koordinat'] == ('konflik' if p['id'] in ('poi-05','poi-14') else 'belum_terverifikasi')
 assert 'SURVEI-KKN.html' in (root / 'index.html').read_text()
 assert 'SURVEI-KKN.html' in (root / 'sw.js').read_text()
