@@ -1078,6 +1078,7 @@
                   </span>
                   <span class="poi-mini-tag ${statusClass}">${status}</span>
                 </div>
+                ${p.status_survei === "kandidat_belum_diverifikasi" ? `<p class="location-note"><strong>Kandidat survei #${p.prioritas_survei}</strong> · ${escapeHtml(p.uji_survei)}</p>` : ""}
                 ${located ? "" : `<p class="location-note">${escapeHtml(p.catatan_koordinat || "Belum ada sumber yang cocok untuk lokasi ini.")} ${sourceLink(p.sumber_atribut, "Sumber keterangan")}</p>`}
               </div>
             </${tag}>
@@ -1195,7 +1196,11 @@
         "Bujur",
         "Status Koordinat",
         "Sumber Koordinat",
-        "Catatan Koordinat"
+        "Catatan Koordinat",
+        "Status Survei",
+        "Prioritas Survei",
+        "Uji Survei",
+        "Tanggal Rencana Survei"
       ]
     ];
     state.data.lokasi.features.forEach((f) => {
@@ -1215,7 +1220,11 @@
         hasSourcedPoint(f) ? p.lon : null,
         locationStatus(f)[0],
         p.sumber_koordinat,
-        p.catatan_koordinat
+        p.catatan_koordinat,
+        p.status_survei,
+        p.prioritas_survei,
+        p.uji_survei,
+        p.tanggal_rencana_survei
       ]);
     });
 
