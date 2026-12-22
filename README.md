@@ -39,3 +39,10 @@ Minimalis menggambar jalan dan aliran air dari berkas lokal `data/minimalis.js` 
 Sumber geometri © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), diambil 16 Desember 2026 melalui [API peta](https://api.openstreetmap.org/api/0.6/map.json?bbox=100.06,-0.14,100.27,0.09). Ekstrak dalam `data/minimalis.js` tersedia di bawah [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Ekstrak hanya memuat garis terpilih, dikelompokkan menurut jenis dan dibulatkan ke enam desimal. Berkas tersebut tidak berisi profil kontributor.
 
 Cakupan tampilan jalan dan aliran air dibatasi pada 100,06–100,27° BT dan 0,14° LS sampai 0,09° LU. Di luar cakupan, latar tetap polos. Jalur kecil muncul mulai zoom 14. Kelengkapan mengikuti data OpenStreetMap. Warna poligon dan status batas tetap mengikuti data BIG.
+
+## Revisi 22 Desember 2026 — Persiapan survei KKN
+
+- Tambahkan metadata rencana survei pada 11 kandidat tanpa pin di Simpang Utara (ID 05, 14, 11, 15, 06, 08, 02, 04, 16, 09, 12, urut prioritas). Tanggal adalah tanggal rencana, bukan hasil survei. Status konflik 05 dan 14 tetap; sepuluh pin bersumber dan empat poligon BIG tidak berubah.
+- Detail lokasi tanpa pin dan unduhan CSV memuat status, urutan, uji pertama, dan tanggal rencana. [Checklist survei](SURVEI-KKN.html) dapat dicetak dan tersedia dalam paket luring.
+- Gambar 1 [jurnal STPN 2024](<https://jurnalmarcapada.stpn.ac.id/index.php/JM/article/download/65/89#page=4>) adalah referensi historis. Minta kantor wali nagari GIS terbaru yang disetujui, sumber serta izin penggunaan. Empat jorong tetap tanpa geometri.
+- Cache aplikasi v3 menyertakan checklist. Tidak ada perubahan data penduduk, batas, atau koordinat. Rekap: 26 entri/10 pin total; 16 entri fokus/5 pin, 11 kandidat belum terverifikasi.
